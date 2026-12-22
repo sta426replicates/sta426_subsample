@@ -47,7 +47,7 @@ coldata <- read.delim(opt$coldata, colClasses = c(sample = "character", conditio
 stopifnot(identical(colnames(counts)[1], "gene"),
           setequal(colnames(counts)[-1], coldata$sample))
 
-conditions <- c("WT", "snf2")
+conditions <- c("control", "case")
 if (!all(coldata$condition %in% conditions)) stop("Unexpected condition labels in coldata")
 
 # Fix the RNG explicitly so a seed gives the same draw on every R version.
@@ -63,7 +63,7 @@ for (cond in conditions) {
   }
   drawn[[cond]] <- sort(sample(pool, opt$n))
 }
-keep <- c(drawn$WT, drawn$snf2)
+keep <- c(drawn$control, drawn$case)
 
 sub_coldata <- coldata[match(keep, coldata$sample), , drop = FALSE]
 sub_counts <- counts[, c("gene", keep), drop = FALSE]
@@ -79,5 +79,5 @@ write_json(list(n = opt$n, seed = opt$seed,
            output_path(opt, "sub.info", "subsample.json"),
            auto_unbox = TRUE, pretty = TRUE)
 
-message(sprintf("n=%d seed=%d: WT {%s} snf2 {%s}", opt$n, opt$seed,
-                paste(drawn$WT, collapse = ","), paste(drawn$snf2, collapse = ",")))
+message(sprintf("n=%d seed=%d: control {%s} case {%s}", opt$n, opt$seed,
+                paste(drawn$control, collapse = ","), paste(drawn$case, collapse = ",")))
