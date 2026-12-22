@@ -2,7 +2,7 @@
 
 Omnibenchmark **subsample** module for the STA426 replicate benchmark.
 
-Draws `n` replicates per condition (WT and snf2) without replacement, reproducibly
+Draws `n` replicates per condition (`control` and `case`) without replacement, reproducibly
 from `seed`. All genes are kept, so every downstream DE result covers the same
 gene set.
 
@@ -29,7 +29,7 @@ from api 0.8.0), or to its default file name in `--output_dir`. This needs
   default), so a seed gives the same draw on every R version.
 - Sample ids are sorted before drawing, so the result does not depend on the
   column order of the input.
-- The draws for WT and snf2 come from one RNG stream (WT first).
+- The draws for `control` and `case` come from one RNG stream (`control` first).
 
 ## Environment
 
