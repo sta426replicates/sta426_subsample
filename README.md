@@ -1,6 +1,6 @@
-# sta425_subsample
+# sta426_subsample
 
-Omnibenchmark **subsample** module for the STA425 replicate benchmark.
+Omnibenchmark **subsample** module for the STA426 replicate benchmark.
 
 Draws `n` replicates per condition (WT and snf2) without replacement, reproducibly
 from `seed`. All genes are kept, so every downstream DE result covers the same
@@ -10,8 +10,12 @@ gene set.
 
 ```
 run.R --data.counts counts.tsv.gz --data.coldata coldata.tsv \
-      --n N --seed S --output_dir DIR --name ID
+      --n N --seed S --output_dir DIR --name ID [--output ID=PATH ...]
 ```
+
+Each output goes to the path given as `--output ID=PATH` (passed by omnibenchmark
+from api 0.8.0), or to its default file name in `--output_dir`. This needs
+`optparse` >= 1.8.2.
 
 | Output | Format |
 |---|---|
